@@ -2,27 +2,42 @@
 
 **PULSE**, kullanıcıların yeni müzikler keşfetmesini, şarkılar hakkında yapılan analizleri incelemesini ve topluluk trendlerini takip etmesini sağlayan web tabanlı bir platformdur.
 
-Bu proje, **BLM2537 Ağ Tabanlı Programlamaya Giriş** dersi dönem projesi kapsamında geliştirilmektedir.
+Bu proje, **BLM2537 Ağ Tabanlı Programlamaya Giriş** dersi 2026–2027 Güz Yarıyılı dönem projesi kapsamında geliştirilmektedir.
+
+- **Geliştirici:** Furkan Şentürk
+- **GitHub:** [FENOff24/PULSE](https://github.com/FENOff24/PULSE)
+
+---
 
 ## Kullanılan Teknolojiler
 - **HTML5** (Anlamsal etiketler, çok sayfalı yapı, tablolar ve formlar)
-- **CSS3** (Saf CSS, CSS değişkenleri, Flexbox, Grid ve medya sorguları ile mobil uyum)
-- **JavaScript** (Vanilla JS — DOM erişimi, olay dinleyicileri ve koşullu yapılar)
-- **Veri Saklama:** Tarayıcı `localStorage` *(Harici bir veritabanı kurulumu gerektirmez, ilerleyen haftalarda eklenecektir)*
+- **CSS3** (Saf CSS, `:root` renk değişkenleri, Flexbox, Grid, medya sorguları ile mobil uyum ve karanlık mod stilleri)
+- **JavaScript (Vanilla JS)** (DOM erişimi, olay dinleyicileri, form doğrulama, dinamik tablo oluşturma ve `localStorage` CRUD işlemleri)
+- **Veri Saklama:** Tarayıcı `localStorage` *(Harici bir veritabanı kurulumu gerektirmez)*
 
-## Dosya Yapısı
-- `index.html` — Anasayfa ve proje tanıtımı
-- `kesfet.html` — Müziklerin ve topluluk trendlerinin listelendiği tablo sayfası
-- `ekle.html` — Yeni şarkı ekleme ve puanlama formu
+---
+
+## Proje Dosya Yapısı
+- `index.html` — Anasayfa, proje tanıtımı ve öne çıkan özellik kartları
+- `kesfet.html` — Topluluk trendlerinin ve şarkıların listelendiği dinamik tablo sayfası
+- `ekle.html` — Yeni şarkı ekleme ve topluluk algı analizi formu
 - `iletisim.html` — Geri bildirim ve iletişim formu
-- `PULSE.css` — Tüm sayfalar için ortak harici stil dosyası ve karanlık mod kuralları
-- `PULSE.js` — Sayfa etkileşimlerini yöneten harici JavaScript dosyası
+- `PULSE.css` — Tüm sayfalar için ortak harici stil dosyası, tablo/form stilleri ve karanlık mod kuralları
+- `PULSE.js` — Kalıcı tema yönetimi ve `localStorage` tabanlı CRUD işlemlerini yöneten harici JavaScript dosyası
 
-## 5. Hafta Güncellemeleri (JavaScript'e Giriş)
-- Harici `PULSE.js` dosyası oluşturularak tüm HTML sayfalarına `defer` özelliği ile bağlandı.
-- Tüm sayfalardaki üst menüye (`<header>`) **Karanlık / Aydınlık Mod** geçiş düğmesi (`#tema`) eklendi.
-- `document.querySelector`, `addEventListener("click", ...)`, `classList.toggle`, `classList.contains` ve `if / else` yapıları kullanılarak tema değiştirme etkileşimi yazıldı.
-- `PULSE.css` dosyasına `body.karanlik` sınıfı ve koyu tema renk değişkenleri eklendi.
+---
+
+## 7. Hafta Güncellemeleri (`localStorage` & CRUD İşlemleri)
+Bu hafta itibarıyla uygulama statik arayüz yapısından çıkarılarak tarayıcı hafızası (`localStorage`) destekli kalıcı veri yapısına geçirildi:
+
+- **Kalıcı Karanlık Mod (`localStorage`):** Tema tercihi `localStorage.setItem("tema", ...)` ile kaydedilerek sayfa yenilendiğinde veya sayfalar arası geçiş yapıldığında seçili temanın korunması sağlandı.
+- **JSON Veri Yönetimi:** `localStorage` yalnızca metin (`string`) sakladığı için dizileri kaydetmek üzere `JSON.stringify()`, okumak için `JSON.parse()` kullanan `sarkilariGetir()` ve `sarkilariKaydet()` fonksiyonları eklendi.
+- **Form Doğrulama ve Veri Ekleme — Create (`ekle.html`):** `#sarkiFormu` gönderiminde `event.preventDefault()` ile sayfa yenilenmesi engellendi; boş alan kontrolü (validation) eklendi ve geçerli kayıtlar `.push()` metoduyla `localStorage` içerisine kaydedildi.
+- **Dinamik Listeleme — Read (`kesfet.html`):** `tabloyuCiz()` fonksiyonu ve `document.createElement("tr")` kullanılarak `localStorage`'daki şarkıların otomatik olarak tabloya basılması sağlandı.
+- **Kayıt Güncelleme — Update (`kesfet.html`):** Tablodaki **Puan Güncelle** butonu ve `prompt()` aracılığıyla şarkı puanlarının (1–5 arası sınır kontrolüyle) güncellenip `localStorage`'a yazılması eklendi.
+- **Kayıt Silme — Delete (`kesfet.html`):** Tablodaki **Sil** butonu ve `splice(i, 1)` metodu ile seçilen şarkının hem tablodan hem de tarayıcı hafızasından kalıcı olarak silinmesi sağlandı.
+
+---
 
 ## Kurulum ve Çalıştırma Adımları
 Projede herhangi bir sunucu (arka uç) veya harici veritabanı bulunmadığı için ekstra bir kuruluma gerek yoktur. Projeyi çalıştırmak için aşağıdaki adımları izleyin:
@@ -33,4 +48,4 @@ Projede herhangi bir sunucu (arka uç) veya harici veritabanı bulunmadığı i�
 4. Klasör içindeki `index.html` dosyasına sağ tıklayın ve **"Open with Live Server"** seçeneğine tıklayın.
 5. Proje, varsayılan tarayıcınızda otomatik olarak açılacaktır (Örn: `http://127.0.0.1:5500/index.html`).
 
-> **Not:** Uygulamada ilerleyen haftalarda eklenecek veri ekleme, güncelleme ve silme işlemleri tarayıcının yerel hafızasında (`localStorage`) tutulacaktır; harici veritabanı kurulumuna ihtiyaç yoktur. (Mevcut aşamada sayfa yenilendiğinde tema tercihi varsayılan aydınlık moda döner.)
+> **Not:** Uygulamadaki şarkı ekleme, listeleme, puan güncelleme, silme ve tema tercihi işlemleri tarayıcının yerel hafızasında (`localStorage`) kalıcı olarak saklanmaktadır; harici bir veritabanı kurulumuna ihtiyaç yoktur.
